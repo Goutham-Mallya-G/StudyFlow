@@ -1,0 +1,59 @@
+{
+  "manifest_version": 2,
+  "name": "StudyFlow — Topic Timer",
+  "version": "1.0.0",
+  "description": "Track time on DSA, LLD, System Design with Luffy cheering you on every page.",
+
+  "browser_action": {
+    "default_popup": "popup.html",
+    "default_title": "StudyFlow Timer",
+    "default_icon": {
+      "16": "./icons/icon16.png",
+      "48": "./icons/icon48.png",
+      "128": "./icons/icon128.png"
+    }
+  },
+
+  "icons": {
+    "16": "./icons/icon16.png",
+    "48": "./icons/icon48.png",
+    "128": "./icons/icon128.png"
+  },
+
+  "background": {
+    "scripts": ["background.js"]
+  },
+
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_end"
+    }
+  ],
+
+  "permissions": [
+    "storage",
+    "alarms",
+    "notifications",
+    "tabs"
+  ],
+
+  "web_accessible_resources": [
+    "icons/*.png"
+  ],
+
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "studyflow@mallya.dev",
+      "strict_min_version": "140.0",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
+    }
+  }
+}

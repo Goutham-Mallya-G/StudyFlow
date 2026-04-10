@@ -1,0 +1,175 @@
+/* StudyFlow v4 — Luffy content overlay */
+
+#sf-luffy-root {
+  position: fixed;
+  z-index: 2147483647;
+  right: 16px;
+  top: auto;
+  left: auto;
+  bottom: 16px;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  user-select: none;
+  cursor: grab;
+  transition: opacity 0.3s ease;
+}
+#sf-luffy-root:active { cursor: grabbing; }
+
+/* ── body: Luffy figure, dropdown, timer stack ── */
+#sf-luffy-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+#sf-luffy-figure {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 78px;
+  min-height: 88px;
+  padding-top: 20px;
+}
+
+/* ── ALWAYS faded — full opacity ONLY on hover ── */
+#sf-luffy-root { opacity: 0.35; }
+#sf-luffy-root:hover { opacity: 1 !important; }
+
+#sf-luffy-root.sf-hidden-luffy { display: none !important; }
+
+/* ── controls overlay — sits on top of the SVG ── */
+#sf-luffy-controls {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(14,15,20,0.82);
+  border: 1px solid rgba(255,255,255,0.12);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+  z-index: 2;
+  backdrop-filter: blur(6px);
+}
+.sf-ctrl-btn {
+  width: 24px; height: 24px;
+  border-radius: 50%; border: none; cursor: pointer;
+  font-size: 11px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  transition: transform 0.15s, box-shadow 0.15s;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.4);
+  flex-shrink: 0;
+}
+.sf-ctrl-btn:hover { transform: scale(1.12); box-shadow: 0 4px 16px rgba(0,0,0,0.5); }
+.sf-green  { background: #06d6a0; color: #fff; }
+.sf-yellow { background: #ffd166; color: #1a1a2e; }
+.sf-red    { background: #ff6b6b; color: #fff; }
+
+/* ── topic dropdown ── */
+#sf-topic-dropdown {
+  background: #1e212c;
+  border: 1px solid rgba(255,255,255,0.12);
+  border-radius: 12px;
+  padding: 6px;
+  display: flex; flex-direction: column; gap: 3px;
+  max-height: 180px; overflow-y: auto;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.6);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(124,109,250,0.4) transparent;
+  margin-bottom: 6px;
+}
+#sf-topic-dropdown.sf-hidden { display: none; }
+.sf-topic-item {
+  padding: 6px 12px; border-radius: 8px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  transition: background 0.12s; white-space: nowrap; color: #f0f0f5;
+}
+.sf-topic-item:hover { background: rgba(255,255,255,0.08); }
+
+/* ── Luffy SVG ── */
+#sf-luffy-svg {
+  width: 64px; height: 64px;
+  cursor: pointer;
+  filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+  flex-shrink: 0;
+  display: block;
+}
+#sf-luffy-root.sf-running #sf-luffy-svg {
+  animation: sf-bounce 2s ease-in-out infinite;
+}
+@keyframes sf-bounce {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-5px); }
+}
+
+/* ── panel below SVG — timer + topic badge ── */
+#sf-luffy-panel {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  margin-bottom: 6px;
+}
+
+/* ── timer-row: bubble absolutely overlays the timer — zero extra height ── */
+#sf-luffy-timer-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+  min-height: 44px;
+  justify-content: flex-start;
+}
+
+/* Bubble sits at exact same position as the timer, overlays it completely */
+#sf-luffy-bubble {
+  position: absolute;
+  top: 0; left: 50%;
+  transform: translateX(-50%);
+  background: #1e212c;
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 14px;
+  padding: 8px 13px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffd166;
+  white-space: normal;
+  word-break: break-word;
+  max-width: 180px;
+  min-width: 100px;
+  text-align: center;
+  line-height: 1.4;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+  pointer-events: none;
+  z-index: 2;
+}
+/* No tail arrow — bubble overlays timer directly, no gap to bridge */
+#sf-luffy-bubble.sf-hidden { display: none; }
+
+#sf-luffy-timer {
+  background: rgba(14,15,20,0.92);
+  border: 1px solid rgba(124,109,250,0.45);
+  border-radius: 10px;
+  padding: 5px 14px;
+  font-size: 18px;
+  font-weight: 800;
+  font-family: 'JetBrains Mono','Courier New',monospace;
+  color: #4ecdc4;
+  letter-spacing: 2px;
+}
+#sf-luffy-timer.sf-hidden { display: none; }
+
+#sf-luffy-topic-display {
+  font-size: 11px;
+  font-weight: 700;
+  background: rgba(14,15,20,0.85);
+  border-radius: 20px;
+  padding: 3px 12px;
+  border: 1px solid rgba(255,255,255,0.1);
+}
+#sf-luffy-topic-display.sf-hidden { display: none; }

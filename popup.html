@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>StudyFlow</title>
+<link rel="stylesheet" href="popup.css">
+</head>
+<body>
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <div class="logo">⏱</div>
+      <div>
+        <div class="app-name">StudyFlow</div>
+        <div class="app-sub">topic time tracker</div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:6px">
+      <div class="live-badge" id="live-badge" style="display:none"><span class="live-dot"></span>LIVE</div>
+      <button class="icon-btn luffy-toggle-btn" id="btn-luffy-toggle" title="Toggle Luffy on/off">🏴‍☠️ <span id="luffy-toggle-label">ON</span></button>
+      <button class="icon-btn" id="btn-settings" title="Import / Export">⚙</button>
+    </div>
+  </div>
+
+  <!-- NAV -->
+  <nav class="nav">
+    <button class="nav-btn active" data-tab="timer">⏱ Timer</button>
+    <button class="nav-btn" data-tab="sessions">📋 Sessions</button>
+    <button class="nav-btn" data-tab="report">📊 Report</button>
+  </nav>
+
+  <!-- ══ TIMER TAB ══ -->
+  <div class="tab active" id="tab-timer">
+    <div class="card">
+      <div class="card-title">TOPIC</div>
+      <div class="chips" id="chips"></div>
+      <div class="add-row">
+        <input type="text" id="new-topic" placeholder="Add topic…" maxlength="20"/>
+        <button id="btn-add-topic">+</button>
+      </div>
+    </div>
+    <div class="card timer-card">
+      <div class="timer-status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">idle</span>
+      </div>
+      <div class="timer-big" id="timer-display">00:00:00</div>
+      <div class="timer-topic" id="timer-topic-label">No topic selected</div>
+      <div class="timer-btns" id="timer-btns">
+        <button class="btn-start">▶ Start</button>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-title">TODAY</div>
+      <div id="today-list" class="session-list"></div>
+    </div>
+  </div>
+
+  <!-- ══ SESSIONS TAB ══ -->
+  <div class="tab" id="tab-sessions">
+    <div class="card">
+      <div class="card-title">ALL SESSIONS</div>
+      <div id="all-list" class="session-list" style="max-height:380px;overflow-y:auto"></div>
+    </div>
+  </div>
+
+  <!-- ══ REPORT TAB ══ -->
+  <div class="tab" id="tab-report">
+    <div class="filter-row">
+      <button class="filter-btn active" data-filter="today">Today</button>
+      <button class="filter-btn" data-filter="week">Week</button>
+      <button class="filter-btn" data-filter="all">All time</button>
+    </div>
+    <div class="metrics-row" id="metrics-row"></div>
+    <div class="chart-switcher">
+      <button class="chart-btn active" data-chart="bar">▬ Bar</button>
+      <button class="chart-btn" data-chart="donut">◉ Donut</button>
+      <button class="chart-btn" data-chart="histogram">▤ Histogram</button>
+      <button class="chart-btn" data-chart="calendar">📅 Calendar</button>
+    </div>
+    <div class="card chart-card" id="chart-area"></div>
+    <div class="card" style="margin-top:10px">
+      <div class="card-title">BREAKDOWN</div>
+      <table class="breakdown">
+        <thead><tr><th>Topic</th><th>Sessions</th><th>Total</th><th>Avg</th></tr></thead>
+        <tbody id="breakdown-body"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ══ IMPORT/EXPORT MODAL ══ -->
+  <div class="modal-backdrop" id="modal-backdrop" style="display:none">
+    <div class="modal">
+      <div class="modal-head">
+        <span style="font-weight:800;font-size:14px">Import / Export</span>
+        <button class="icon-btn" id="btn-close-modal">✕</button>
+      </div>
+      <p class="modal-desc">Paste a backup JSON to restore your data. Sessions are merged, so existing work stays safe.</p>
+      <div style="display:flex;gap:8px;margin-bottom:12px">
+        <button class="btn-action" id="btn-import-open">⬆ Import JSON</button>
+      </div>
+      <div id="import-area" style="display:none">
+        <textarea id="import-json" placeholder="Paste exported JSON here…" style="width:100%;height:110px;resize:vertical;background:var(--surface3);border:1px solid var(--border2);color:var(--text);border-radius:8px;padding:8px;font-size:11px;font-family:monospace;outline:none"></textarea>
+        <button class="btn-action" id="btn-import-confirm" style="margin-top:6px;background:var(--green);color:#fff;width:100%;border-color:var(--green)">✓ Merge &amp; Import</button>
+        <div id="import-msg" style="font-size:11px;margin-top:6px;color:var(--green)"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script src="popup.js"></script>
+</body>
+</html>
